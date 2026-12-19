@@ -1,90 +1,66 @@
-#include<iostream>
+#include <iostream>
 #include "raylib.h"
 using namespace std;
-#define NUM_FRAMES  3       // Number of frames (rectangles) for the button sprite texture
 
-//------------------------------------------------------------------------------------
-// Program main entry point
-//------------------------------------------------------------------------------------
-int main(void)
-{
-    // Initialization
-    //--------------------------------------------------------------------------------------
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+int main() {
 
-    InitWindow(screenWidth, screenHeight, "raylib [textures] example - sprite button");
+    string name;
+    cout << "hello world!" << endl;
+    cout << "what is your name?" << endl;
+    cin >> name;
+    cout << "hello, " << name << "... press enter to continue ..." << endl;
 
-    InitAudioDevice();      // Initialize audio device
+    /* raylib graphics + games library: open a window, size 1000x800 pixels */
+    InitWindow(1466, 760, "hackathon example");
 
-    Sound fxButton = LoadSound("buttonfx.wav"); // Load button sound
-    Texture2D texButton = LoadTexture("button.png"); // Load button texture
+  
+    ToggleBorderlessWindowed();
 
-    // Define frame rectangle for drawing
-    float frameHeight = (float)texButton.height/NUM_FRAMES;
-    Rectangle sourceRec = { 0, 0, (float)texButton.width, frameHeight };
+    // Immediately switch to borderless fullscreen at monitor resolution
+    SetTargetFPS(60);  // FPS = frame rate, 60 per second, caps the window rendering
 
-    // Define button bounds on screen
-    Rectangle btnBounds = { screenWidth/2.0f - texButton.width/2.0f, screenHeight/2.0f - (float)texButton.height/NUM_FRAMES/2.0f, (float)texButton.width, frameHeight };
-
-    int btnState = 0;               // Button state: 0-NORMAL, 1-MOUSE_HOVER, 2-PRESSED
-    bool btnAction = false;         // Button action should be activated
-
-    Vector2 mousePoint = { 0.0f, 0.0f };
-
-    SetTargetFPS(60);
-    //--------------------------------------------------------------------------------------
-
-    // Main game loop
-    while (!WindowShouldClose())    // Detect window close button or ESC key
-    {
-        // Update
-        //----------------------------------------------------------------------------------
-        mousePoint = GetMousePosition();
-        btnAction = false;
-
-        // Check button state
-        if (CheckCollisionPointRec(mousePoint, btnBounds))
-        {
-            if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) btnState = 2;
-            else btnState = 1;
-
-            if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) btnAction = true;
-        }
-        else btnState = 0;
-
-        if (btnAction)
-        {
-            PlaySound(fxButton);
-
-            // TODO: Any desired action
-        }
-
-        // Calculate button frame rectangle to draw depending on button state
-        sourceRec.y = btnState*frameHeight;
-        //----------------------------------------------------------------------------------
-
-        // Draw
-        //----------------------------------------------------------------------------------
-        BeginDrawing();
-
-            ClearBackground(RAYWHITE);
-
-            DrawTextureRec(texButton, sourceRec, (Vector2){ btnBounds.x, btnBounds.y }, WHITE); // Draw button frame
-
-        EndDrawing();
-        //----------------------------------------------------------------------------------
+    // load a TEXTURE, an image that will fill a shape
+    /* more info: https://www.raylib.com/examples/textures/loader.html?name=textures_image_drawing */
+    Texture2D photo = LoadTexture("cafebg.png");
+    if (photo.id == 0) {
+        CloseWindow();
+        return -1;
     }
 
-    // De-Initialization
-    //--------------------------------------------------------------------------------------
-    UnloadTexture(texButton);  // Unload button texture
-    UnloadSound(fxButton);  // Unload sound
+    // preparing text to add on top of image
+    string message = "PRESS ENTER TO CONTINUE";
+    Color textColor = YELLOW;
 
-    CloseAudioDevice();     // Close audio device
+    /* opens the graphics library window! */
+    while (!WindowShouldClose()) {
 
-    CloseWindow();          // Close window and OpenGL context
-    //--------------------------------------------------------------------------------------
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        // we need to draw a SHAPE to fill with the TEXTURE (image)
+        Rectangle source = { 0, 0, (float)photo.width, (float)photo.height };
+        Rectangle dest   = { 0, 0, 1466, 760};
+
+        DrawTexturePro(photo, source, dest, {0, 0}, 0.0f, WHITE);
+        // parameters: texture, shape, destination, origin, rotation, color tint
+
+        DrawText(message.c_str(), 40, 40, 24, textColor);
+        // message, x, y, font-size, color
+        // more colors you can use with raylib:
+        // https://www.raylib.com/examples/shapes/loader.html?name=shapes_colors_palette
+
+        if (IsKeyDown(KEY_ENTER)) {
+            message = "hello " + name;
+            textColor = RED;
+        }
+
+        EndDrawing();
+    }
+
+    UnloadTexture(photo);
+    CloseWindow();
+    cout << endl << endl << endl;
+    cout << "more can happen in the terminal after the window is closed ..." << endl;
 
     return 0;
 }
