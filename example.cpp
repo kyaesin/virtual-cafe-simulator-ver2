@@ -4,17 +4,13 @@ using namespace std;
 
 int main() {
 
-    string name;
-    cout << "hello world!" << endl;
-    cout << "what is your name?" << endl;
-    cin >> name;
-    cout << "hello, " << name << "... press enter to continue ..." << endl;
-
+    const int screenWidth = 1024;
+    const int screenHeight = 720;
     /* raylib graphics + games library: open a window, size 1000x800 pixels */
-    InitWindow(1466, 760, "hackathon example");
+    InitWindow(screenWidth, screenHeight, "hackathon example");
 
   
-    ToggleBorderlessWindowed();
+    //ToggleBorderlessWindowed();
 
     // Immediately switch to borderless fullscreen at monitor resolution
     SetTargetFPS(60);  // FPS = frame rate, 60 per second, caps the window rendering
@@ -39,20 +35,17 @@ int main() {
 
         // we need to draw a SHAPE to fill with the TEXTURE (image)
         Rectangle source = { 0, 0, (float)photo.width, (float)photo.height };
-        Rectangle dest   = { 0, 0, 1466, 760};
+        Rectangle dest   = { 0, 0, (float)screenWidth, (float)screenHeight };
 
         DrawTexturePro(photo, source, dest, {0, 0}, 0.0f, WHITE);
         // parameters: texture, shape, destination, origin, rotation, color tint
 
-        DrawText(message.c_str(), 40, 40, 24, textColor);
-        // message, x, y, font-size, color
-        // more colors you can use with raylib:
-        // https://www.raylib.com/examples/shapes/loader.html?name=shapes_colors_palette
+        // DrawText(message.c_str(), 40, 40, 24, textColor);
+        // // message, x, y, font-size, color
+        // // more colors you can use with raylib:
+        // // https://www.raylib.com/examples/shapes/loader.html?name=shapes_colors_palette
 
-        if (IsKeyDown(KEY_ENTER)) {
-            message = "hello " + name;
-            textColor = RED;
-        }
+
 
         EndDrawing();
     }
