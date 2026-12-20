@@ -27,5 +27,6 @@ add_executable(main
     game.cpp
     menu.cpp
     assets.cpp
+    coffee.cpp
 )
 target_link_libraries(main PRIVATE raylib)
