@@ -1,14 +1,7 @@
-// headers here ...
+ #include "welcomepg.h"
 
 int main() {
-
-    /***
-
-     your project code here!
-
-     ***/
-
-
-
+    WelcomePage welcomePage(843, 376);
+    welcomePage.run();
     return 0;
 }

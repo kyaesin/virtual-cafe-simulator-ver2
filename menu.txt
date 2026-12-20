@@ -1,0 +1,12 @@
+Latte
+4.50
+Cappuccino
+5.00
+Hot Chocolate
+5.15
+Croissant
+3.00
+Sugar Cookie
+2.50
+Chocolate Muffin
+3.25

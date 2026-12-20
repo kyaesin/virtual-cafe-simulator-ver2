@@ -21,5 +21,11 @@ target_link_libraries(example PRIVATE raylib)
 # ==========================================================
 add_executable(main
     main.cpp
+    welcomepg.cpp
+    character.cpp
+    furniture.cpp
+    game.cpp
+    menu.cpp
+    assets.cpp
 )
 target_link_libraries(main PRIVATE raylib)
