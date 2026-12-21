@@ -9,9 +9,7 @@ void Counter::RecDraw(){
         //-------------------------------------------
         //DrawRectangle(counterX, counterY, counterWidth, counterHeight, WHITE);
         // This rectangle was only to check where is my counter basically
-
         //-------------------------------------------
-
 }
 */
 bool Counter::CheckCollision(Character& player){
