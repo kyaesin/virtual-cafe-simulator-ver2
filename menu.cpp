@@ -187,9 +187,9 @@ void Menu::conversationBox(){
        
         DrawText("Barista: Oh, great choice!", 260, 660, 28, LATTE);
         DrawText("Your order will be ready within five minutes.", 260, 690, 28, LATTE);
-        DrawText(TextFormat("Yo can take Table Number %d. It is empty!",assignedTable), 260, 720, 28, LATTE);
-        DrawText("Press Enter to close the conversation.", 260, 750, 28, LATTE);
-        if(IsKeyPressed(KEY_ENTER)){
+        DrawText(TextFormat("You can take Table Number %d. It is empty!",assignedTable), 260, 720, 28, LATTE);
+        DrawText("Press Z to close the conversation.", 260, 750, 28, LATTE);
+        if(IsKeyPressed(KEY_Z)){
             CloseConversation();
             dialogueIndex = 0;
             playerChoiceOfDialogue = 0;
@@ -224,6 +224,7 @@ void Menu::conversationBox(){
         dialogueIndex = 0;
         playerChoiceOfDialogue = 0;
     }
+
 }
 
 

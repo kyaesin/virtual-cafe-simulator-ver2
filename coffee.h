@@ -1,7 +1,7 @@
 #ifndef coffee_h
 #define coffee_h
 
-Class coffee{
+class Coffee{
     public:
     void run();
     

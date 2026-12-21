@@ -1,13 +1,18 @@
 #include "raylib.h"
 #include "raymath.h"
+#include "coffee.h"
+#include "assets.h"
 #include <string>
 #include <iostream>
-
 using namespace std;
+/**
+Citation : https://www.raylib.com/examples/shapes/loader.html?name=shapes_drag_puzzle 
+We used this example to make the coffee draggable and make the box red or green. 
+*/
 
-void coffee::run() {
+void Coffee::run() {
     
-    InitWindow(1500, 750, "a window");
+    InitWindow(1500, 750, "Coffee is READY!");
 
     Texture2D coffee = LoadTexture("coffee.png");
         if (coffee.id == 0) {
@@ -17,11 +22,11 @@ void coffee::run() {
     // rec construtor parameters
     float recX = 400;
     float recY = 500;
-    float recW = 20;
-    float recH = 30;
+    float recW = 240;
+    float recH = 240;
     // rectangle titled rec
     Rectangle rec = {recX, recY, recW, recH};
-    Rectangle recArea = { 800, 500, recW + 5.0f, recH + 5.0f };
+    Rectangle recArea = { 800, 300, recW + 50.0f, recH + 50.0f };
     // to see if the rectangle is picked up
     bool recPressed = false;
 
@@ -40,7 +45,7 @@ void coffee::run() {
     }
 
    if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-        textColor = RED;
+        textColor = ESPRESSO;
     }
 
     //    gets mouse x and y
@@ -66,13 +71,12 @@ void coffee::run() {
         recPlaced = true;
     }
 
-    if(IsKeyPressed(KEY_T)) {
-        closeText = true;
-    }
-        
-   
+    // if(IsKeyPressed(KEY_T)) {
+    //     closeText = true;
+    // }
+    Rectangle textBg = {500, 275, 400, 80};
     BeginDrawing();
-    ClearBackground(BLACK);
+    ClearBackground(BEIGE);
     
     Rectangle source = { 0, 0, (float)coffee.width, (float)coffee.height };
     Rectangle dest   = { 0, 0, 1540, 1016 };
@@ -84,20 +88,23 @@ void coffee::run() {
     if (recPressed) {DrawTexturePro(coffee, source, rec, {0, 0}, 0.0f, WHITE);}
 
     if((!closeText) && (recPlaced)) {
-        DrawRectangle(500, 40, 500, 50, WHITE);
-        DrawText("Thank you for your patronage", 510, 60, 20, BROWN);
-    }
-    if(closeText) {
-        DrawRectangle(500, 40, 500, 50, BLACK);
-        DrawText("Thank you for your patronage", 510, 60, 20, BLACK);
+        DrawRectangleRounded(textBg, 0.15, 10, SAGE);
+        DrawText("Thank you for your patronage!", 510, 285, 20, WHITE);
+        DrawText("Click ESC to quit the game!", 510, 315, 20, WHITE);
     }
 
-    DrawText("I Love You Gays", 500, 10, 50, textColor);
+    // if(closeText) {
+    //     DrawRectangle(500, 375, 500, 50, BLACK);
+    //     DrawRectangleRounded(Rectangle rec, float roundness, int segments, Color color);    
+    //     DrawText("Thank you for your patronage", 510, 385, 20, BLACK);
+    // }
+
+    DrawText("Drag The Coffee to the Box", 450, 10, 50, textColor);
     EndDrawing();
     }
 
     UnloadTexture(coffee);
     CloseWindow();
 
-    return 0;
+    return;
 }

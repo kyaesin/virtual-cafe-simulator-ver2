@@ -3,7 +3,11 @@
 #include "welcomepg.h"
 #include "game.h"
 #include "character.h"
+#include "coffee.h"
 using namespace std;
+/**
+
+*/
 
 Game::Game(int width, int height, int characterIndex)
     : screenWidth(width), screenHeight(height), selectedCharacter(characterIndex), cafeBackground{}, IsMusicOn(true) {}
@@ -209,7 +213,11 @@ bool Game::OpenCafe() {
         if(c1.CheckCollision(player)){
           m.startConversation();
         }
-
+        if(IsKeyPressed(KEY_Z)){
+            Coffee coffee;
+            coffee.run();
+            break;
+        }
         EndDrawing();
     }
 
