@@ -2,7 +2,9 @@
 #include "assets.h"
 #include <vector>
 using namespace std;
-
+/**
+inside we have our music files, and fonts
+*/
 Font cafeFont;
 
 void LoadFontAsset(){
@@ -18,10 +20,10 @@ vector<Music> cafeMusic;
 
 void LoadMusicAssets()
 {
-    cafeMusic.push_back(LoadMusicStream("Music/And That's The Way It Goes - Chris von Sneidern.mp3"));
-    cafeMusic.push_back(LoadMusicStream("Music/Gold Dust Dreams - Chris von Sneidern.mp3"));
-    cafeMusic.push_back(LoadMusicStream("Music/Hesitation Blues - The Soundlings.mp3"));
-    cafeMusic.push_back(LoadMusicStream("Music/I Dance Alone - Spitshine feat. Josh Lamkin.mp3"));
+    cafeMusic.push_back(LoadMusicStream("Music/01. Beat Eater.mp3"));
+    cafeMusic.push_back(LoadMusicStream("Music/2-13. Romeo & Cinderella.mp3"));
+    cafeMusic.push_back(LoadMusicStream("Music/05. Miracle Paint.mp3"));
+    cafeMusic.push_back(LoadMusicStream("Music/10. Bitter Choco Decoration.mp3"));
     cafeMusic.push_back(LoadMusicStream("Music/Quite Like You - The Soundlings.mp3"));
     cafeMusic.push_back(LoadMusicStream("Music/Statesboro Blues - The Soundlings.mp3"));
 }

@@ -3,7 +3,9 @@
 #include <vector>
 #include "raylib.h"
 using namespace std;
-
+/**
+defined our own colors
+*/
 
 // Color Palette
 
@@ -11,6 +13,10 @@ using namespace std;
     const Color LATTE = { 166, 124, 99, 255 };
     const Color SAGE = { 107, 112, 92, 255 };
     const Color ESPRESSO = { 74, 64, 58, 255 };
+    const Color DARKEST_BROWN = {45, 11, 1, 255};
+    const Color DARK_CREAM = {245, 235, 220, 255};
+    const Color TAN = {225, 192, 130, 255};
+    const Color LIGHT_BLACK = {0, 0, 0, 100};
     /* Made this color palatte with the help of chatgpt
     Question asked:  make me a coffee theme color palatte
     It generated:
@@ -51,7 +57,5 @@ using namespace std;
 
     void LoadMusicAssets();
     void UnloadMusicAssets();
-
-
 
 #endif

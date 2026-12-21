@@ -14,7 +14,7 @@ void Coffee::run() {
     
     InitWindow(1500, 750, "Coffee is READY!");
 
-    Texture2D coffee = LoadTexture("coffee.png");
+    Texture2D coffee = LoadTexture("image/coffee.png");
         if (coffee.id == 0) {
             CloseWindow();
         }

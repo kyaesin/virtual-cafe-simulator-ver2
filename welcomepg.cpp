@@ -1,11 +1,11 @@
 #include "welcomepg.h"
 #include "game.h"
-
-static const Color DARKEST_BROWN = {45, 11, 1, 255};
-static const Color DARK_CREAM = {245, 235, 220, 255};
-static const Color TAN = {225, 192, 130, 255};
-static const Color LIGHT_BLACK = {0, 0, 0, 100};
-
+#include "assets.h"
+#include "character.h"
+/**
+Inside we have our welcome page, play button, choosing character logo, and the option to choose when the player
+clicked the character logo. 
+ */
 WelcomePage::WelcomePage(int width, int height)
     : screenWidth(width),
       screenHeight(height),
@@ -34,8 +34,8 @@ void WelcomePage::init() {
     SetTargetFPS(60);
 
     buttonSound = LoadSound("buttonfx.wav");
-    buttonTexture = LoadTexture("button.png");
-    backgroundTexture = LoadTexture("welcomepgcat.png");
+    buttonTexture = LoadTexture("image/button.png");
+    backgroundTexture = LoadTexture("image/welcomepgcat.png");
     logoTexture = LoadTexture("logos/wbutton1.png");
 
     for (int i = 0; i < 4; i++) {
@@ -101,10 +101,12 @@ void WelcomePage::update() {
 
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
             PlaySound(buttonSound);
-            WaitTime(0.50f);
+            WaitTime(0.50f); //the function given by Copilot Dec 19 - raylib cheatsheet have function WaitTime to delay
+            // given sound so that the sound play before switching to the game.
 
             if (selectedCharacter < 0) {
-                selectedCharacter = Character::RandomIndex();
+                Character player;
+                selectedCharacter = player.RandomIndex(); 
             }
 
             unload();
@@ -166,7 +168,7 @@ void WelcomePage::draw() {
     }
 
     if (selectedCharacter >= 0) {
-        DrawText(TextFormat("Character: %s",
+        DrawText(TextFormat("Character: %s", //%s - space
                             characters[selectedCharacter].GetName()),
                  20, 20, 20, DARKEST_BROWN);
     }

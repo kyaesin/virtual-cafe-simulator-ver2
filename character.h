@@ -1,8 +1,8 @@
 #ifndef CHARACTER_H
 #define CHARACTER_H
-
 #include "raylib.h"
 
+//
 enum class CharacterDirection {
     IDLE,
     FRONT,

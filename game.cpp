@@ -6,7 +6,7 @@
 #include "coffee.h"
 using namespace std;
 /**
-
+    Using 
 */
 
 Game::Game(int width, int height, int characterIndex)
@@ -73,11 +73,11 @@ bool Game::OpenCafe() {
 
     // load a TEXTURE, an image that will fill a shape
     /* more info: https://www.raylib.com/examples/textures/loader.html?name=textures_image_drawing */
-    Texture2D photo = LoadTexture("cafebg.png");
-    Texture2D barista = LoadTexture("barista.png");
-    Texture2D barrier = LoadTexture("cafebg-barriers.png");
+    Texture2D photo = LoadTexture("image/cafebg.png");
+    Texture2D barista = LoadTexture("image/barista.png");
+    Texture2D barrier = LoadTexture("image/cafebg-barriers.png");
     Texture2D backButton = LoadTexture("logos/wbutton4.png");
-    Image barrierMask = LoadImage("cafebg-obstacle.png");
+    Image barrierMask = LoadImage("image/cafebg-obstacle.png");
 
     if (selectedCharacter < 0 || selectedCharacter > 3)
     {
